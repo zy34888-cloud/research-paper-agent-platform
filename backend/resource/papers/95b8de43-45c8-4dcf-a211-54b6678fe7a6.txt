@@ -1,0 +1,869 @@
+RESEARCH ARTICLE
+www.advancedscience.com
+SimultaneouslyIntelligentSensingandBeamformingBased
+onanAdaptiveInformationMetasurface
+Rui Zhe Jiang, Qian Ma,* Ze Gu, Jing Cheng Liang, Qiang Xiao, Qiang Cheng,*
+and Tie Jun Cui*
+Duetoitsabilitytoadapttoavarietyofelectromagnetic(EM)environments,
+thesensing-enabledmetasurfacehasgarneredsigniﬁcantattention.However,
+large-scaleEM-ﬁeldsensingtoobtainmoreinformationisstillvery
+challenging.Here,anadaptiveinformationmetasurfaceisproposedtoenable
+intelligentsensingandwavemanipulatingsimultaneouslyormore
+speciﬁcally,torealizeintelligenttargetlocalizationandbeamtracking
+adaptively.Themetasurfaceiscomposedofanarrayofmeta-atoms,andeach
+isloadedwithtwoPINdiodesandasensing-channelstructure,for
+polarization-insensitiveandprogrammablebeamformingandsensing.By
+controllingthestateofthePINdiode,theproposedmeta-atomhas1-bit
+phaseresponseinthedesignedfrequencyband,whilethesensinglosskeeps
+higherthan-10dBforboth“ON”and“OFF”states.Hencethereisnearlyno
+interactionbetweenthebeamformingandsensingmodes.Experimentsare
+conductedtoshowmultiplefunctionsofthemetasurface,including
+intelligenttargetsensingandself-adaptivebeamforming,andthemeasured
+resultsareingoodagreementwiththenumericalsimulationsandtheoretical
+calculations.
+1.Introduction
+Information metasurfaces, 2D artiﬁcial structures consisting of
+subwavelength elements developed from digital coding meta-
+materials, garnered signiﬁcant attention due to their ability to
+ﬂexibly control electromagnetic (EM) wave properties and link
+the physical world to the digital world.[1–6] Early-stage infor-
+mation metasurfaces with ﬁxed coding sequences have already
+R.Z.Jiang,Q.Ma,Z.Gu,J.C.Liang,Q.Xiao,Q.Cheng,T.J.Cui
+StateKeyLaboratoryofMillimeterWaves
+InstituteofElectromagneticSpace
+SoutheastUniversity
+Nanjing210096,China
+E-mail:maqian@seu.edu.cn;qiangcheng@seu.edu.cn;tjcui@seu.edu.cn
+R.Z.Jiang
+ZhangjiangLaboratory
+100HaikeRoad,Pudong,Shanghai201210,China
+The ORCID identiﬁcation number(s) for the author(s) of this article
+canbefoundunder https://doi.org/10.1002/advs.202306181
+©2023TheAuthors.AdvancedSciencepublishedbyWiley-VCHGmbH.
+Thisisanopenaccessarticleunderthetermsofthe CreativeCommons
+AttributionLicense,whichpermitsuse,distributionandreproductionin
+anymedium,providedtheoriginalworkisproperlycited.
+DOI:10.1002/advs.202306181
+demonstrated the powerful capacity for
+EMmanipulations.[7–13] Byloadingtunable
+electronic components in the meta-atom,
+the coding sequences of the metasurface
+can be edited in a programmable way,
+leading to dynamic and real-time ma-
+nipulations of the EM waves and direct
+information processing. Numerous high-
+performance information metasurfaces
+withlowcostandlowproﬁlehavebeenpre-
+sented for various intriguing applications,
+such as reconﬁgurable beamforming,[1,14]
+information entropy, [15–16] wireless
+communication,[17–24] and dynamic holog-
+raphyandimaging. [25–26]
+In the past few years, sensing-enabled
+metasurfacehasbecomeoneofthesteadily
+increasinginterestsasitisanessentialstep
+inthepursuitofintelligentmetasurface.In-
+telligent metasurfaces driven by a closed-
+loop system, typically including a sens-
+ing module, a microcontroller unit (MCU)
+loaded with speciﬁc algorithms, a control
+board, and a metasurface array, exhibit the capacity to achieve
+versatile advanced functions.[27–33] Previously, the metasurfaces
+integrated with various sensors, including gyroscope,[29] depth
+camera,[34] visible-lightdetectors,[35] infraredlightsensors, [36] ul-
+trasonic detectors,[37] and memory material[38] were proposed.
+However,thesesensorsneedtobeequippedwithextraperipheral
+circuits,whichlimitstheintegrationlevelofthemetasurfaces.In
+addition,theformsofthesensing(gravity,light,sound,force…)
+and manipulation (EM waves) objects are distinguished, which
+limitsfurtherapplications.
+EMsensinghasbecomeascientiﬁchotspotinrecentyearsasit
+enables unobtrusive and noncontactless sensing of targets.[31,39]
+Previously proposed metasurface-assisted technology for the di-
+rection of arrival (DOA) estimation and metasurface-assisted
+radar systems to sense the target objects have veriﬁed the EM
+sensing capacity of the information metasurface.[40–44] Integrat-
+ing various functionalities into a single platform is highly valu-
+able in practical applications.[45] This is particularly true for
+achievingmultiplefunctionssimultaneouslyinsteadofinatime-
+divisionswitchingmanner. [46–48] Therefore,thenextstagegoalis
+todevelopadevice/systemthatcansimultaneouslyperformEM
+sensingandmanipulation.Tothisend,somemetasurfaceswith
+EM sensors placed among the meta-atoms array were proposed
+torecognizethebasicpropertiesofEMwaves(e.g.,frequency, [49]
+amplitude,[50] and polarization[51]) and manipulate the EM
+Adv. Sci.2024,11,2306181 ©2023TheAuthors. AdvancedSciencepublishedbyWiley-VCHGmbH2306181(1of13)
+
+
+www.advancedsciencenews.com www.advancedscience.com
+Figure1. Diagramillustrationoftheproposedinformationmetasurface,whichincludesPINdiodesandRMSpowerdetectorsthatareincorporatedinto
+anelaboratelydesignedmetasurfacestructure.Themeta-atomservesasa1-bitreﬂectionphasemodulatorandanRFpowersensorsimultaneously.The
+MCUcananalyzethecollectedRSSPdataprovidedbythesensingmoduleforintelligentsensing,andthemetasurfaceisencodedtorealizeself-adapti ve
+beamforming,inwhichthecodingpatternisgeneratedbasedontheestimatedtargetlocation.
+wavefrontssimultaneously.However,alltheseworksonlydeploy
+a few EM sensors among the elements array to recognize the
+EM states at a few ﬁxed spatial points. Compared with the 2D
+arrangedmetasurfaceelements,theEMsensorsarestillin0Dor
+1D scale, leading to incomplete EM sensing with limited infor-
+mation,therebylimitingtheintelligencelevelofthemetasurface.
+Furthermore, well-performed metasurface hardware is needed
+for the research on the emerging integrated and sensing com-
+municationtechnology,sincemostoftheworksonlycontribute
+to the theoretical derivations and intend to have experimental
+veriﬁcation.[52–54] Thus, the information metasurface hardware
+thatcansensemorecomplexanddetailedEMﬁeldinformation
+whilecontrollingthescatteringinaprogrammablewayisinim-
+minentdemand.
+In this article, we propose a new strategy for dual tasks of in-
+telligenttargetsensingandself-adaptivebeamformingusingthe
+metasurfaceformedbymeta-atomswithsimultaneousfunctions
+ofprogrammablereﬂectionsandsensing(SFPRS),inwhicheach
+meta-atom acts as a polarization-insensitive EM power sensor
+and 1-bit EM phase modulator. The EM waves radiated from a
+distance can be received, sensed, and modulated to redirect to a
+preset direction adaptively. The individually addressable recon-
+ﬁgurability of the meta-atoms enhances the EM sensing capac-
+ity and enables ﬂexible controls of the scattering beam. Inte-
+gratedwithaclosed-loopsystem,theadaptiveinformationmeta-
+surface can realize speciﬁed functions without the aid of hu-
+man beings. As a proof of concept, the information metasur-
+face is designed, fabricated, and measured. In the experiments,
+the target locations are estimated accurately, and the scattering
+beams are adaptively controlled based on the sensing results,
+wherethemeasuredandsimulateddeﬂectionanglesareingood
+agreement.
+2.PrincipleandResults
+Figure1showsaschematicoftheproposedadaptiveinformation
+metasurface, which consists of an array of meta-atoms without
+peripheral sensors. Each meta-atom can be regarded as a dual-
+functional device composed of a programmable reﬂection mod-
+uleandasensingmodule.TheprincipleofSFPRSisthatunder
+theilluminationsofnear-ﬁeldpowersources(targets,markedin
+diﬀerentcolors)intheupperhalf-space(z > 0),themeta-atom
+servesasahighlyeﬃcient1-bitreﬂection-typemetasurfacetore-
+ﬂect most of the incident waves in two digital states with 180°
+phasediﬀerence.Ontheotherhand,asmallportionoftheinci-
+dentwavesistransformedintoguidedwavesandthentransmit-
+tedtotheroot-mean-square(RMS)powerdetectorforEMpower
+sensing.Thepowerdetectorcanoutputdiﬀerentvoltagestothe
+MCUaccordingtotheinputpowerlevel.Aftercollectingthere-
+ceived signal strength of each meta-atom in the metasurface ar-
+ray, the received signal strength pattern (RSSP) in the 2D scale
+can be obtained, which can further be used to estimate the lo-
+cationofthetarget.Withthesensinginformation,theﬁeldpro-
+grammablegatearray(FPGA)isabletoperformintelligenttasks
+like self-adaptive beamforming and detect the target by imple-
+mentingtherelatedcodingpatterns.
+2.1.SFPRSMeta-Atom
+Assketchedin Figure2a,themeta-atomstructureisshownina
+3D view. The sandwich-like element structure is piled up using
+printedcircuitboard(PCB)technologywithtwosubstratelayers
+(FR-4, the dielectric constant is 4.3, the loss tangent is 0.025),
+whosethicknessesare H1 =4mmand H2 =4mm,respectively.
+Each dielectric slab is dual-sided copper clad and is mutually
+Adv. Sci.2024,11,2306181 ©2023TheAuthors. AdvancedSciencepublishedbyWiley-VCHGmbH2306181(2of13)
+ 21983844, 2024, 7, Downloaded from https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202306181, Wiley Online Library on [15/03/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+www.advancedsciencenews.com www.advancedscience.com
+Figure 2. a) 3D schematic of the designed SFPRS meta-atom. b) Side view of the SFPRS meta-atom with an illustration of the EM-wave routes. c)
+Simulated reﬂection amplitudes and phases of the meta-atom. d) Measured reﬂection amplitudes and phases of the meta-atom. e) Surface current
+distribution under the illumination of traverse-electric (TE) polarized wave at 0° and 40°. f) Simulated reﬂection amplitudes and phases of the meta-
+atomunderTE-polarizedobliqueincidence.
+laminated by a bonding ﬁlm. Namely, the meta-atom has four
+metallic layers. As shown in Figure2b, layer #1 is a reﬂec-
+tive patch structure embedded with two PIN diodes for pro-
+grammablereﬂections.TwoPINdiodesareloadedinthegapbe-
+tweenthecentralpatchandtwometalbarsalongthe x-and y-axes
+(withtheanodesonthepatch)totailortwoorthogonalpolarized
+reﬂection phases simultaneously. Layer #2 is a metallic screen
+withaholeinthecenterthatreﬂectsmostincidentwaveswhile
+allowing minor incident waves to transmit through the central
+via-holetothesensingmodule.TofacilitatethePCBrouting,the
+biasinglinesandthesensingmoduleareplacedindiﬀerentlay-
+ers,namedaslayer#3andlayer#4,respectively.Inlayer#4,the
+sensing power from the via-hole is transmitted through the mi-
+crostrip line to the RMS power detector. For analysis simplicity,
+theRMSpowerdetectorcanbeapproximatelyregardedasa50 Ω
+terminalloadinthefull-wavesimulations.Itshouldbenotedthat
+the central via-hole (marked in Figure2b)s e r v e sa sat r a n s m i t -
+tingrouteforACandDCsimultaneously.Thestructuralparam-
+eters are optimally set as follows:P = 20 mm,L1 = 15.3 mm,
+L2 = 2.4 mm,L3 = 3.1 mm,W1 = 1 mm,W2 = 4.5 mm, and
+W3 = 0.8mm.
+The element simulation is conducted using commercial sim-
+ulationsoftwareCSTMicrowaveStudio2019,inwhichunit-cell
+boundary setting (see Figure2e) is used to mimic the metasur-
+face with inﬁnite numbers of meta-atoms. Figure2c,d plot the
+simulatedandmeasuredamplitudeandphaseresponses,respec-
+tively. It is observed that the simulated reﬂected magnitude has
+a peak value of−2.8 dB at 3.475 GHz. Two factors lead to non-
+ideallyhighreﬂectionamplitude:1)theenergydissipationofthe
+Fr-4 substrate due to its high loss tangent of 0.025; and 2) the
+small portion of the energy absorption in the sensing channel.
+As a tradeoﬀ between the fabrication cost, reﬂection amplitude,
+andsensingperformance,thesimulatedreﬂectionamplitudeof
+the meta-atom is optimized to be around−3 dB in the operat-
+ing band, which is still acceptable in most cases. In the operat-
+ingbandwidthof50MHz,thephasediﬀerenceﬂuctuateswithin
+180 ± 9° enabling a stable1-bit phase modulation. Given that
+the structureof thepresented element is symmetrical along the
+Adv. Sci.2024,11,2306181 ©2023TheAuthors. AdvancedSciencepublishedbyWiley-VCHGmbH2306181(3of13)
+ 21983844, 2024, 7, Downloaded from https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202306181, Wiley Online Library on [15/03/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+www.advancedsciencenews.com www.advancedscience.com
+x-and y-axes,thereﬂectedamplitudeandphasearepolarization-
+insensitive.Wenotedthat,comparedwiththesimulationresults,
+the measured reﬂected amplitude slightly drops. The error is
+mainlyattributedtotheparasiticeﬀectofthePINdiodesthatare
+notconsideredinthesimulationsandtheerrorinthefabrication
+process.
+Thedistributionsofsurfacecurrentdensityatincidentangles
+of 0° and 40° are shown in Figure2e to illustrate the working
+mechanism and the angular performance of the meta-atom. It
+isobservedthatthesurfacecurrentsareconcentratedaroundthe
+PINdiode,allowingthePINdiodetocontrolthesurfacecurrents
+eﬀectivelytomeetthe1-bitreﬂectionphaserequirement.Dueto
+thesimilarityofthecurrentdistributionsat0 ° and40°,theEMre-
+sponseofthemeta-atomisstablewithintheangularrangefrom
+0° to40°.Speciﬁcally,thephaseintervalsbetweenthetwodigital
+statesstaywithin ±30° attheincidentanglesof0 °,20°,and40 °,
+asdemonstratedinFigure 2f.Inaddition,theamplitudesaresta-
+bly higher than−3 dB near 3.45 GHz. Therefore, the proposed
+meta-atomisqualiﬁedforwide-angleapplications.
+ToinspecttheEMsensingperformanceofthemeta-atom,we
+deﬁne the S-parameter from port #1 (Floquet port that illumi-
+nates plane wave) to port #2 (50Ω discrete port at the end of
+the sensing module) as sensing loss to evaluate the EM sens-
+ingquantitatively.Asshownin Figure3a,asmallportionofthe
+EMwaveradiatedfromport#1canbereceivedbythemeta-atom
+structure and transmitted to the RMS power detector with 50Ω
+input impedance. Figure3b plots the section view of the power
+ﬂowdensityalongthesurfaceofthemeta-atom.Thepowertrans-
+mittingpathfromtoptobottomisclearlyseen.Thecoupledwave
+atthebottomlayerwillﬁnallycollectedbytheRMSpowerdetec-
+torchip(LMH2110),whoseconﬁgurationisshowninFigure 3c.
+Withinthedynamicrange,theDCoutputvoltage( DCout)relates
+linearly to the RF input power (RFin)i nd B m .T h es i m p l ec o r -
+responding relationship betweenDCout and RFin facilitates the
+MCU to retrieve the RSSP. As depicted in Figure3d, the sens-
+ing loss is higher than−10 dB for both “ON” and “OFF” states,
+whichenablesthemeta-atomtoﬂexiblysensetheEMpowersin
+diﬀerentdigitalstates.Bytuningtheparameter W2,thesensing
+lossattwodigitalstatescanbealmostthesameat3.45GHz,as
+illustrated in Figure3e. In Figure3f, it is clearly shown that the
+illuminated energy is transformed into diﬀerent energy forms,
+includingco-polarizationreﬂection( Rco),sensingloss( S),cross-
+polarizationreﬂection( Rcross),andabsorption( A).Thepercentage
+of each energy form is also given, with the total sum being 1 or
+100%,as Rco + S+Rcross +A=1.
+2.2.TaskI:IntelligentTargetSensing
+Asdiscussedinthelastsection,thedesignedSFPRSmeta-atom
+can sense the amplitude of the illuminated EM waves. More
+importantly,theproposedmetasurfaceiscapableofsensingcom-
+plexEMinformationbycollectingtheRSSPona2Dplane.This
+is because the large-scale ﬁelds allow for sensing the amplitude
+of each meta-atom and the amplitude diﬀerence between ad-
+jacent meta-atoms, enabling more information acquisition. For
+example, though the sensing loss is insensitive to the polar-
+ization of EM waves, the orthogonal polarizations can still be
+recognized under periodic coding sequences of “010101…” (see
+Section S1, Supporting Information). To fully demonstrate the
+strongEMsensingcapacity,amethodforintelligenttargetsens-
+ingaidedbytheproposedinformationmetasurfaceispresented
+below.
+Thetraditionalindoortargetlocalizationmethodbasedonpro-
+cessing signal strength information at multiple base stations is
+one of the most popular and simplest methods.[55–56] Inspired
+Figure3. a)Schematicdiagramoftheconﬁgurationinthefull-wavesimulation,includingboundaryconditionandwaveport.b)Sideviewofthepower
+ﬂow distributions with two digital states under normal incidence. c) Sketch of the conﬁguration of the LMH2110 RMS power detector. d) Simulated
+sensing losses of the meta-atom with two digital states in thex-a n dy-polarizations. e) Parametric analysis ofW2 to reveal the mechanism of keeping
+the sensing loss under two digital states the same. f) Incident energy transforms to copolarization reﬂectionRco, sensing lossS, cross-polarization
+reﬂectionRcross,andabsorption A,where1(100%) =Rco +S+Rcross +A.ThepercentageofeachenergypartisdemonstratedinFigure 3f.
+Adv. Sci.2024,11,2306181 ©2023TheAuthors. AdvancedSciencepublishedbyWiley-VCHGmbH2306181(4of13)
+ 21983844, 2024, 7, Downloaded from https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202306181, Wiley Online Library on [15/03/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+www.advancedsciencenews.com www.advancedscience.com
+bythis,theproposedmetasurfacecomposedofnumerousmeta-
+atoms, each functioning as a base station, is expected to realize
+targetlocalizationandintelligentbeamforminginahighlyinte-
+gratedandcompactarchitecture.ItcanbeinferredthattheRSSP
+under the illumination of the target’s RF signal is a function of
+thetarget’slocation,asshowninFigure 1.Althoughcollectinga
+suﬃciently large number of data to record the relationship be-
+tween the target location and RSSP is theoretically viable, the
+data collection process is time-consuming and needs to be re-
+peatedwhentheEMenvironmentchanges.Therefore,weintend
+topresentanewtargetlocalizationstrategybyonlycollectinglim-
+itedRSSPs.Intheexperiment,RSSPsatﬁfteenanchorpointsare
+measuredintotalforthetargetsensing.
+2.2.1. Theoretical EM Model
+We assume no signiﬁcant obstacle is between the metasurface
+and the target. Thereby, a theoretical EM model with free-space
+path loss is proposed to calculate the RSSP quickly. As depicted
+inFigure4a,aplanarmetasurfacecomposedof32 ×32elements
+withaperiodsize D=20mmisilluminatedbythefeedinghorn
+attheincidentangle 𝜃in withthedistance Hawayfromthemeta-
+surfacecenter.TheMthrowand NcolumnelementoftheRSSP
+matrix(i.e., RSSP(m,n))canbetheoreticallycalculatedusingthe
+Friistransmissionequation:
+RSSP (m,n) = Pr (m,n)
+Pt
+= 20log10
+𝜆
+4𝜋R(m,n) +Gr
+(𝜃r,𝜙r
+)
++Gt
+(𝜃t,𝜙t
+) (dB) (1)
+wherePt isthetransmittingpowerofthetarget. Pr (m,n)isthe
+received power of the Mth row and Nth column of the metasur-
+face.R(m,n) is the distance between the feeding horn and each
+element. Since the EM sensing and radiation are reciprocal, the
+far-ﬁeld pattern of the single element excited by port #2 is ob-
+tainedbyfull-wavesimulation,i.e., Gr (𝜃r, 𝜑r).Similarly,thefar-
+ﬁeld pattern of the targetGt (𝜃t, 𝜑t) is simulated. We note that
+although the distance between the feeding horn and the meta-
+surfacedoesnotfullymeetthefar-ﬁeldconditionspeciﬁedbythe
+Friistransmissionequation,ourtheoreticalmodelcanstillyield
+precise outcomes quickly (see SectionS2, Supporting Informa-
+tion). The proposed EM model solves the diﬃculty in full-wave
+simulation of an electrically large metasurface with an electri-
+callythickproﬁleduetospace-fedconﬁguration,therebygreatly
+reducingthecomputationalburdenandconsumedtime.Thecal-
+culated RSSP can be used as “course data” to inspect and verify
+theperformanceoftheproposedestimationstrategypreliminar-
+ily.
+2.2.2. Estimation for the Direction of a Near-Field Source
+The experimental setup to measure the RSSP of the designed
+metasurfaceisshowninFigure 4b,wherethebroadbanddouble-
+ridgedhornantennaisusedasthetransmittingantenna(seeSec-
+tionS3,SupportingInformation).Thecalculatedandmeasured
+RSSPwiththetransmittingantennaatthelocationsof(600mm,
+−40°),(800mm,60 °),and(1000mm, −20°)under20dBminput
+powerlevelareshowninFigure 4c,d,respectively.Theslightdis-
+crepancy between the calculated RSSP and the measured RSSP
+can be attributed to the fact that the theoretical EM model does
+nottakeintoaccountthemutualcouplingbetweenthemetasur-
+face elements, and the actual received signal strength is also af-
+fected by fabrication errors. From both the calculated and mea-
+suredresults,thereappearstobeaclearcorrelationbetween 𝜃in
+andRSSP.Thismappingrelationshipprovidesausefulstrategy
+for estimating the direction of a near-ﬁeld source (DNS). The
+strategycanbedescribedasfollows.
+First, we obtain the RSSPs at several anchor points as prior
+information. As shown in Figure4f, RSSPs of 13 anchor points
+(RSSP𝜃an anchor,𝜃an =−60°,−55°,…,0°)rangingfrom −60° to
+0° with a step size of 5° are calculated, where the distanceH is
+set to be 800 mm as a typical near-ﬁeld distance. TheRSSP 𝜃an
+anchorfrom0° to60° canbeobtainedbyﬂippingthecorrespond-
+ingRSSP 𝜃an anchor from−60° to 0° directly since the far-ﬁeld
+patternofthemetasurfaceelementisnearlysymmetric.Second,
+acquire the RSSP of the target (RSSPtest) under test. Next, com-
+parethenormalizedRSSPofthetarget RSSP𝜃an test(norm)with
+allRSSP 𝜃an anchor (𝜃an =− 60°,−55°,…, 60°) and calculate the
+patternerror( PE)correspondingly.Tonormalize RSSPtest,acon-
+stant power level is added toRSSPtest to ensure its peak value
+is equal to the peak value ofRSSP 𝜃an anchor, which can oﬀset
+thepowerleveldeviationcausedbytheﬂuctuationof H.Pattern
+error,isdeﬁnedasthediﬀerencelevelbetweenthe RSSP𝜃an an-
+chor and theRSSPtarget. This diﬀerence is calculated using the
+followingformula:
+PE
+(
+𝜃an
+) =
+∑Rowe
+M =Rows
+∑Columne
+N =Columns
+K(M,N)
+(
+RSSP𝜃an
+target(norm) (M,N)−RSSP𝜃an
+anchor (M,N)
+)2
+∑Rowe
+M =Rows
+∑Columne
+N =Columns
+K(M,N)
+(2)
+Thespeciﬁcdescriptionofpatternerror PEandthedeﬁnitions
+of each parameter in Equation (2) are illustrated in SectionS4
+(SupportingInformation),indetail.
+As discussed above,PE corresponding to each anchor point
+canbecalculatedaftercomparingthe RSSPtarget ofthetargetwith
+allRSSP𝜃an anchorusingEquation( 2).Similartothespectrum
+peak search in the classic DOA estimation, e.g. MUSIC algo-
+rithm, in our strategy, the angle𝜃an that has the lowestPE is
+theestimatedDNS(i.e., 𝜃estimated).Thisisbecausethelowest PE
+denotes the highest similarity betweenRSSPtarget and RSSP 𝜃an
+anchorat 𝜃estimated.ToimprovetheDNSestimationprecisionlim-
+itedbythe5 ° stepsizeoftheanchor,the PEagainstincidentan-
+gleisﬁttedusingcubicsplineinterpolationtoallow 𝜃estimated tobe
+Adv. Sci.2024,11,2306181 ©2023TheAuthors. AdvancedSciencepublishedbyWiley-VCHGmbH2306181(5of13)
+ 21983844, 2024, 7, Downloaded from https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202306181, Wiley Online Library on [15/03/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+www.advancedsciencenews.com www.advancedscience.com
+Adv. Sci.2024,11,2306181 ©2023TheAuthors. AdvancedSciencepublishedbyWiley-VCHGmbH2306181(6of13)
+ 21983844, 2024, 7, Downloaded from https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202306181, Wiley Online Library on [15/03/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+www.advancedsciencenews.com www.advancedscience.com
+continuousinsteadofdiscrete.TofurtherimprovetheDNSesti-
+mationaccuracyinanear-ﬁeldarea,parameteroptimizationcan
+be utilized. We take the near-ﬁeld area within an angular range
+from𝜃in =− 60° to 60° and a distance range fromH = 600 mm
+to 1000 mm as an example. The optimization goal is to mini-
+mizetheabsolutedeviations( 𝜃deviation)betweentheactualangles
+and the estimated angles under diﬀerent illuminated angles at
+H=600mmand1000mm.Theﬁnaloptimizedparametersare
+shownintheSupportingInformation.
+Theabsolutedeviations 𝜃deviation withintheangularrangefrom
+−60° to 60° are shown in Figure4e, in which the maximum
+absolute deviation is 2.4°, indicating good DNS estimation ac-
+curacy. Although the results presented in Figure4e rely on the
+calculatedRSSP,thetheoreticalfeasibilityoftheproposedstrat-
+egyforDNSestimationhasbeenwelldemonstrated.Toprovide
+a more comprehensive understanding of the DNS estimation
+performance, Figure4g,h displays the PE curves for target lo-
+cations at (600 mm,−40°), (600 mm,−20°), (1000 mm,−40°),
+and(1000mm, −20°),respectively.InFigure 4f,thethirteenan-
+chor points tested previously, as well as the four testing points
+mentioned above, are also depicted. It is found that the𝜃estimated
+obtainedfromthecalculatedandmeasureddataareverycloseto
+theactualincidentangles.Thisencouragingresultconﬁrmsthe
+feasibilityandaccuracyoftheproposedDNSestimationnumer-
+ically and experimentally. We mention that the accuracy of the
+proposed DNS estimation method is not limited to a few points
+within the near-ﬁeld area. In fact, the method can provide accu-
+rateDNSestimationformultiplepointswithinthenear-ﬁeldre-
+gion,seeSection S5(SupportingInformation.)
+Asapreliminaryproof-of-concept,themeasured PEcurvesin
+Figure4h exhibit undesired ﬂuctuations due to inconsistencies
+in electronic devices, fabrication errors, and measurement er-
+rors, which may increase the rate of erroneous DNS estimation
+whensubjected toexternal interference.Analytical resultsshow
+that the strategy has good anti-interference ability when inter-
+feredwithanexternalpowersource.However,whentheinterfer-
+enceisveryconsiderable,suchasthescatteringwavefromahu-
+manbodystandingveryclosetothemetasurface,themeasured
+RSSPisdeformedanddistortedgreatlyduetothemultipathef-
+fect, leading to less accurate results (see SectionS6, Supporting
+Information). However, it should be noted that when the target
+isinthenear-ﬁeldofthemetasurface,itispossibletoimplement
+an EM environment with minimized interference, allowing our
+fabricatedmetasurfacetoremainapplicableinmostcases.
+2.2.3. Near-Field EM Ranging
+According to the proposed theoretical EM model, the received
+signal strength of the meta-atoms is expected to relate linearly
+to 1 H−2 as described in Equation (1). In the EM ranging pro-
+cess,itisimportanttoconsiderthatthesignalstrengthmayvary
+among diﬀerent targets. As such, it is necessary to obtain prior
+knowledgeofthetargets’signalstrengthtonormalizetheRSSP.
+It should be noted that the received signal strength is not only
+inﬂuenced by the distance between the target and metasurface,
+but also by the orientation of the target’s transmitting antenna
+and the incident angle of the RF signal. This is due to the an-
+gular dispersion of far-ﬁeld patterns of the target and the meta-
+surface element, which can aﬀect the accuracy of the received
+signal strength. To simplify the EM ranging experiment, we al-
+waysdirectthemainlobeofthetransmittingantennatowardthe
+center of the metasurface. However, if the target’s transmitting
+antennaisomnidirectional,suchasadipoleantenna,theimpact
+of the target’s orientation will be diminished, and the transmit-
+tingantennamaynotneedtobedirectedtowardthemetasurface
+center.Furthermore,wewillpresentamethodtocompensatefor
+therangingerrorcausedbytheobliqueincidenceofthetarget’s
+signal.
+Toperformreal-timeEMranging,weﬁrstcollectthemeasured
+RSSP at three anchor points along the normal direction of the
+metasurfacewithdistancesof600mm,800mm,and1000m,as
+shown inFigure 5a. Since the RSSP at a distance of 800 mm
+has already been measured as an anchor point during the pre-
+viousDNSestimationprocess,onlytwoadditionalanchorpoints
+needtobemeasured.Weusetheaveragereceivedsignalstrength
+of the central 4× 4 elements of the metasurface as the received
+signalstrengthindicator(RSSI)forEMranging.Figure 5bintu-
+itivelyshowsthemeasuredreceivedsignalstrengthofthecentral
+4 × 4 elements when the target is at diﬀerent locations. Based
+on the measured results at the three anchor points, we ﬁt the
+RSSIindecibelswithrespecttothedistanceHusingtheformof
+RSSI=Alog10H+B,where AandBareﬁtparametersoptimized
+to−20.7and39.5,respectively.
+Next,wemeasuredtheRSSIsateighttestpointswith Hof700,
+900,1100,1200,1300,1400,1500,and2000mmforEMranging.
+As shown in Figure5c, it can be observed that the RSSIs at the
+test points withinH from 600 to 1500 mm are very close to the
+ﬁtting curves, indicating slight estimation errors. The deviation
+atH=2000mmcanbeattributedtotheincreasedsignal-to-noise
+ratiosincethereceivedsignalstrengthbecomesweakatafardis-
+tance.Figure 5calsocomparesthemeasuredRSSIsatthenormal
+incidence and the incidence of 30°. It is found that the RSSIs
+ﬂuctuation is slight against the incident angles but still aﬀects
+the estimation accuracy. Fortunately, the ﬂuctuation is a system
+errorcausedbytheangulardispersionofthefar-ﬁeldpatternof
+themeta-atom,whichcanbeoﬀsetbypropercalibration.Tointer-
+pretthispoint,thesimulatedsensinglossofthemeta-atomand
+themeasuredRSSIsofthe RSSPanchor at3.45GHzareshownin
+Figure 5d. The raw measured data and the data postprocessed
+by smoothing and interpolation are denoted by the orangesolid
+lineandthereddish-browndottedline,respectively.Itisobserved
+that the simulated sensing loss and the measured RSSIs have a
+similartendencyagainstincidentangles.Therefore,theRSSIsof
+thepreviouslymeasuredthirteen RSSPanchor forDNSestimation
+can be used as calibration to reﬁne EM ranging under oblique
+Figure4. Theoreticalanalysesoftheproposednear-ﬁeldDNSestimationandtheexperimentalveriﬁcationat3.45GHz.a)TheoreticalEMmodelofthe
+target and the information metasurface. b) Illustration of the experimental setup for DNS estimation. c) Calculated RSSPs under the target locations
+of (600 mm,−40°), (800 mm, 60°), and (1000 mm,−20°). d) Measured RSSPs under the target locations of (600 mm,−40°), (800 mm, 60°), and
+(1000 mm,−20°). e) The angle deviations between the actual incident angle and the estimated angle at diﬀerent test angles𝜃i. f) Locations of the
+anchorpointsandtestpointsduringDNSestimations.g)Simulatedpatternerrorsatfourtestpoints.h)Measuredpatternerrorsatfourtestpoints.
+Adv. Sci.2024,11,2306181 ©2023TheAuthors. AdvancedSciencepublishedbyWiley-VCHGmbH2306181(7of13)
+ 21983844, 2024, 7, Downloaded from https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202306181, Wiley Online Library on [15/03/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+www.advancedsciencenews.com www.advancedscience.com
+Figure 5.Near-ﬁeld EM ranging performance at 3.45 GHz. a) Locations of transmitting antennas with the anchor points marked in blue dots and the
+test points marked in red pentagrams during the EM ranging. b) Received signal strength of the central 4× 4 elements of the metasurface under the
+target locations of (600 mm, 0°), (800 mm, 0°), (1000 mm, 0°), and (1000 mm, 30°). c) A curve illustrating the relationship between the RSSI and the
+distanceHisgeneratedbyﬁttingthemeasuredRSSIsattheanchorpoints.RSSIsatthetestingpointsareveryclosetotheﬁttingcurve,indicatinggood
+EM ranging performance. d) Simulated sensing losses and measured RSSIs against the incident angle at distanceH = 800 mm. The orange solid line
+istherawmeasuredRSSIs,andthereddish-browndottedlinedenotesthepost-processedresults.
+incidence.Tobespeciﬁc,theﬁtparameter Bisdependentonthe
+estimatedangle 𝜃estimated.When 𝜃estimated isintherangeof −2.5°
+to 2.5° (normal incidence),B is set as 39.5, as discussed above.
+If 𝜃estimated is in another angular interval,B should be adjusted
+accordingtotherelationshipplottedinFigure 5d.
+2.2.4. Near-Field Target Localization
+Inthelastsection,goodperformanceofDNSestimationandEM
+ranginghavebeendemonstrated,layingthefoundationforintel-
+ligenttargetsensing,ormorespeciﬁcally,targetlocalization.For
+lowpowerconsumption,eachmeta-atomissettoan“OFF”state
+duringthetargetsensingprocess.TheMCUwillobtaintheﬁnal
+estimatedtargetlocationthroughthebuilt-incalculationmethod
+discussedabove.Theﬂowchartdepictedin Figure6outlinesthe
+step-by-stepprocedureofthetargetlocalizationstrategyindetail
+byusinganexample.
+Tothoroughlydemonstratethetargetlocalizationperformance
+ofthefabricatedadaptiveinformationmetasurface,RSSPatten
+diﬀerent target positions is measured for testing.Figure 7 de-
+picts the anchor points, the actual target locations, and the esti-
+mated locations in blue dot, red pentagram, and orange square,
+respectively.Thelocationestimationerrorisdenotedbytheblack
+dashed lines. Detailed measured data are listed inTable 1,i n
+whichtheworstDNSestimationerrorandEMrangingerrorare
+3.8° and38mm,respectively.Asaproof-of-concept,themeasure-
+ment results are encouraging enough to verify the proposed in-
+telligent target sensing strategy. Although the optimal sensing
+coverageisstilllimitedinourpresentedexperiment,weremark
+thatthesensingcoveragecanbeexpandedifmoreRSSPdataat
+diﬀerentanchorpointsaremeasuredandcollected.
+2.3.TaskII:Self-AdaptiveBeamforming
+Bycontinuouslyestimatingthetargetlocationandreceivingfeed-
+backinreal-time,theadaptiveinformationmetasurfaceisableto
+intelligently manipulate the EM waves. Based on the estimated
+target location, the metasurface is expected to steer the reﬂec-
+tion beam to diﬀerent preset directions automatically and self-
+adaptively. To further validate this point, the experiment is con-
+ductedinarealindoorenvironment,asshownin Figure8a.The
+2Dschematicdiagramoftheexperimentalscenarioisshownin
+Section S8 (Supporting Information.) The fabricated prototype
+consistingof32 ×32elementsisﬁxedataholderusingboltsand
+nuts. The broadband double-ridged horn antenna aligned with
+theanalogsignalgenerator(KeysightE8RSSP7D)radiatesspher-
+ical waves to mimic the target under test. The reﬂection wave
+is received by the horn antenna connected with the signal ana-
+lyzer (Keysight N9040B) to measure the far-ﬁeld pattern of the
+metasurface. As illustrated in Figure8b, the closed-loop system
+including the controlling circuit network, MCU, and FPGA is
+placedatthebackofthemetasurface,wherethesurface-mounted
+LEDsseriallyconnectedinthebiasinglineareusedtodisplaythe
+codingpatterninreal-time.
+During the experiment, we moved the transmitting antenna
+(near-ﬁeld target) around the metasurface. The MCU has
+Adv. Sci.2024,11,2306181 ©2023TheAuthors. AdvancedSciencepublishedbyWiley-VCHGmbH2306181(8of13)
+ 21983844, 2024, 7, Downloaded from https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202306181, Wiley Online Library on [15/03/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+www.advancedsciencenews.com www.advancedscience.com
+Figure 6.Flowchart that describes the proposed target localization strategy step by step. Estimating the position of the target object at the location of
+(1000mm, −20°)isusedasanexampletoclarifytheprocessingprocedure.
+Figure 7.Experimental veriﬁcation of the near-ﬁeld target localization. The locations of the anchor points and the actual locations of the transmitting
+antennas are depicted in blue dots and red pentagrams, respectively. The estimated target locations, marked in the orange squares, are linked to the
+actuallocationsofthetransmittingantennabyablackline.
+Adv. Sci.2024,11,2306181 ©2023TheAuthors. AdvancedSciencepublishedbyWiley-VCHGmbH2306181(9of13)
+ 21983844, 2024, 7, Downloaded from https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202306181, Wiley Online Library on [15/03/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+www.advancedsciencenews.com www.advancedscience.com
+Table 1.Comparisonbetweentheactualtargetlocationandtheestimatedlocation.
+Sequence Actuallocation Estimatedlocation Sequence Actuallocation Estimatedlocation
+#1 600mm, −40° 578mm, −41.9° #6 800mm,40 ° 811mm,43.1 °
+#2 600mm, −20° 584mm, −20.8° #7 800mm,60 ° 838mm,56.5 °
+#3 600mm,20 ° 586mm,22.9 ° #8 1000mm, −40° 981mm, −37.9°
+#4 600mm,40 ° 610mm,42.1 ° #9 1000mm, −20° 1015mm, −23.4°
+#5 800mm,20 ° 826mm,22.6 ° #10 1200mm,0 ° 1221mm, −0.4°
+inputted some preset reﬂection directions, allowing the coding
+patternstobeautomaticallygeneratedandswitchedinrealtime.
+Measuredresultsshowthatthedeﬂectionanglesofthereﬂection
+beams are consistent with the preset ones. To better illustrate
+this, the far-ﬁeld results in four typical situations are simulated
+and measured. In situations #1 and #2, the target locations
+are respectively at (800 mm, 20°) and (1000 mm,−20°), while
+the preset deﬂection angle in both situations is 10°. Similarly,
+in situations #3 and #4, the target locations are respectively at
+(800mm,20 °)and(1000mm, −20°),whilethepresetdeﬂection
+angleinbothsituationsissetto30 °.Thesensingtargetlocation
+in situations #1 and #3 is (826 mm, 22.6°), and the sensing
+target location in situations #2 and #4 is (1015 mm,−23.4°), as
+listedinTable I.
+The generated coding patterns in the four situations (situa-
+tions#1to#4)areshownintheleftpanelinFigure 8c–f.Blueand
+orange pixels of the coding pattern represent the two designed
+phaseresponseslistedinFigure 2c,d.Thesimulated2Dfar-ﬁeld
+resultintheupperspaceisgiveninthemiddlepanel.Thecom-
+parison between the simulated and measured radiation pattern
+is in the right panel. In situations #1 to #4, the simulated main
+beamsaredirectedto7.4 °,13.3°,27°,and32.5 °,respectively.Due
+totheexperimentallimitations,itishardtomeasurethefar-ﬁeld
+pattern of the metasurface by placing it on a rotatable platform
+with a feeding horn antenna. However, since there is little dif-
+ference between the main beam directions in the near-ﬁeld and
+far-ﬁeld,theradiationpatternofthemetasurfacecanstillbemea-
+sured discretely by placing a receiving horn antenna 2 m away
+from the metasurface center at−60° to 60° with an increment
+of 10°. The measured radiation patterns are normalized to the
+strongestreceivedamplitudes,whichoccuratangles 𝜃 =7°,13°,
+26°,a n d3 2°, respectively. Good agreement between the simula-
+tion and measurement results can be observed. The slight devi-
+ation between the actual deﬂection angle and the desired angle
+isattributedtotheestimationerrorofthetargetlocationandthe
+slightphaseerrorofthemeta-atom.Consideringthatthepreset
+directions are still within the−3 dB bandwidth of the reﬂection
+beam in all four situations, the accuracy of the self-adaptive re-
+ﬂectionbeamcontrolisstillacceptableinmanycases,indicating
+thegoodperformanceofthedesignedmetasurfaceandtheeﬀec-
+tiveness of the proposed strategy for the intelligent sensing and
+beamforming.
+3.Discussion
+The working mechanism of the proposed SFPRS meta-atom
+shares some similarities with the radiation-reﬂection-switching
+metasurface,[57] as both involve radiation/sensing and reﬂec-
+tion functions. The diﬀerence is that the radiation-reﬂection-
+switchingmetasurfaceneedsswitchingcomponentstoalternate
+betweenthetwofunctions,whiletheproposedSFPRSmeta-atom
+canperformthetwofunctionssimultaneouslyatthecostoflow
+sensingloss( ≈−10dB).Eachmeta-atomservesasabasestation
+that can receive, sense, modulate, and reﬂect the EM waves ra-
+diated from a distance. RSSPs at ﬁfteen anchor points are mea-
+sured as prior data to match the real environment to obtain op-
+timal sensing performance. Pattern recognition method is uti-
+lizedtoestimateaccurateDNS,whichhasanti-interferenceper-
+formance to a certain degree. The RSSI-based ranging method
+is naturally susceptible to interference, but we remark that the
+stability and accuracy can be improved further by adopting the
+advanced ﬁltering algorithm.[58–59] The closed-loop system is in-
+tegrated into the metasurface to control the sensing and reﬂec-
+tion module intelligently. In the experiment, the ability of adap-
+tivebeamformingischosenasatypicalfunctiontodemonstrate
+theintelligenceofthemetasurface.
+The phenomena of intelligent sensing and beamforming are
+wellveriﬁed,butwementionthatthebeamformingabilitycanbe
+furtherimprovedbyusinganSFPRSmeta-atomwithmorephase
+bitstoachievemoreintriguingphenomena,suchasbeamsteer-
+ing with low side-lobe, generating OAM beam and holography.
+Adopting a multilayer structure to decouple the functionalities
+of EM reception/reﬂection, phase shift, EM sensing, DC output
+lines,andbiasinglinesisagoodsolution,buttheuniformityof
+the sensing losses under diﬀerent phase states, low fabrication
+cost,andeasyintegrationseemtobepredictablechallenges.
+4.Conclusion
+Weproposedanadaptiveinformationmetasurfacetoachievetwo
+tasks simultaneously, target localization and intelligent beam-
+forming. A metasurface array with individually addressable and
+polarization-insensitive meta-atom, which acts as a 1-bit reﬂec-
+tion phase modulator and the power detector, is simulated, de-
+signed, and fabricated. An experiment on near-ﬁeld DNS esti-
+mation is ﬁrst conducted, which utilizes the RSSP recognition
+strategy to estimate the DNS. Furthermore, the performance of
+theEMrangingandtheﬁnaltargetlocalizationaredemonstrated
+successively, showing accurate target sensing within a speciﬁed
+near-ﬁeld area. Beneﬁting from the target sensing capacity, in-
+telligent beamforming can be established stably and accurately.
+Overall, the concept of dual-task intelligent sensing and beam-
+formingisveriﬁedatthephysicallayerlevel.Itisastepforward
+in the pursuit of metasurface intelligence and opens up an av-
+enuefordiverseapplicationﬁelds,suchasintegratedsensingand
+communication,remotesensing,andintelligentsensors.
+Adv. Sci.2024,11,2306181 ©2023TheAuthors. AdvancedSciencepublishedbyWiley-VCHGmbH2306181(10of13)
+ 21983844, 2024, 7, Downloaded from https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202306181, Wiley Online Library on [15/03/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+www.advancedsciencenews.com www.advancedscience.com
+Figure8. Experimentalveriﬁcationsofintelligentbeamforminginfoursituations.a)Photographoftheexperimentalsetupwiththezoomed-in viewof
+the fabricated metasurface at the bottom-right corner. b) Back view of the fabricated metasurface. c–f) In four speciﬁc situations: c) situation #1,d)
+situation #2, e) situation #3, f) situation #4, the generated coding patterns, the simulated 2D far-ﬁeld gains in linear scale, and comparison between
+themeasuredandthesimulatedradiationpatternsareshownintheleft,middle,andrightpanels,respectively.
+Adv. Sci.2024,11,2306181 ©2023TheAuthors. AdvancedSciencepublishedbyWiley-VCHGmbH2306181(11of13)
+ 21983844, 2024, 7, Downloaded from https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202306181, Wiley Online Library on [15/03/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+www.advancedsciencenews.com www.advancedscience.com
+SupportingInformation
+SupportingInformationisavailablefromtheWileyOnlineLibraryorfrom
+theauthor.
+Acknowledgements
+R.Z.J, Q.M, and Z.G contributed equally to this work. The work was sup-
+ported by the National Natural Science Foundation of China (92167202
+and 62288101), the National Key Research and Development Program
+of China (2022YFA1404903, 2017YFA0700201, 2017YFA0700202, and
+2017YFA0700203), the Major Project of Natural Science Foundation of
+Jiangsu Province (BK20212002), the State Key Laboratory of Millimeter
+Waves,SoutheastUniversity,China(K201924),theFundamentalResearch
+FundsfortheCentralUniversities(2242018R30001,2242022R20017),the
+111 Project (111-2-05), and the China Postdoctoral Science Foundation
+(2021M700761,2022T150112).
+ConﬂictofInterest
+Theauthorsdeclarenoconﬂictofinterest.
+DataAvailabilityStatement
+Thedatathatsupporttheﬁndingsofthisstudyareavailablefromthecor-
+respondingauthoruponreasonablerequest.
+Keywords
+adaptivemetasurface,informationmetasurface,intelligentsensing,intel-
+ligentwavemanipulation,physicallayer
+Received:August29,2023
+Revised:November22,2023
+Publishedonline:December8,2023
+[1] T.J.Cui,L.Li,S.Liu,Q.Ma,L.Zhang,X.Wan,W.X.Jiang,Q.Cheng,
+iScience2020,23,101403.
+[2] M. Di Renzo, A. Zappone, M. Debbah, M.-S. Alouini, C. Yuen, J. De
+Rosny,S.Tretyakov, IEEE J. Sel. Areas Commun.2020,38,2450.
+[3] E. Basar, M. Di Renzo, J. De Rosny, M. Debbah, M.-S. Alouini, R.
+Zhang,IEEE Access2019,7,116753.
+[4] K.Zhi,C.Pan,H.Ren,K.K.Chai,M.Elkashlan, IEEE Commun. Lett.
+2022,26,1150.
+[5] Y. Cheng, W. Peng, C. Huang, G. C. Alexandropoulos, C. Yuen, M.
+Debbah,IEEE Tran.s Wirel. Commun.2022,21,6656.
+[6] F.Kilinc,R.A.Tasci,A.Celik,A.Abdallah,A.M.Eltawil,E.Basar, IEEE
+Trans. Cogn. Commun. Netw.2023, 1257,https://doi.org/10.1109/
+TCCN.2023.3288108.
+[7] H. B. Jing, Q. Ma, G. D. Bai, T. J. Cui,Adv. Opt. Mater.2019, 7,
+1801742.
+[8] A.Díaz-Rubio,J.Li,C.Shen,S.A.Cummer,S.A.Tretyakov, Sci. Adv.
+2019,5,eaau7288.
+[ 9 ] L .B a o ,X .F u ,R .Y .W u ,Q .M a ,T .J .C u i ,Adv. Mater. Technol.2021,6,
+2001032.
+[10] L.Bao,R.Y.Wu,X.Fu,Q.Ma,G.D.Bai,J.Mu,R.Jiang,T.J.Cui, IEEE
+Trans. Antennas. Propag.2019,67,6680.
+[11] R. Z. Jiang, Q. Ma, J. C. Liang, Q. Y. Zhou, J. Y. Dai, Q. Cheng, T. J.
+Cui,IEEE Trans. Antennas. Propag.2023,71,6593.
+[12] R.Z.Jiang,J.W.Wu,Q.Ma,J.C.Liang,L.J.Wu,Q.Y.Zhou,J.Y.Dai,
+Q.Cheng,T.J.Cui, Adv. Opt. Mater.2023,11,2300553.
+[13] L.Chen,Q.Ma,S.S.Luo,F.J.Ye,H.Y.Cui,T.J.Cui, Small2022,18,
+e2203871.
+[14] X. Wang, J. Han, S. Tian, D. Xia, L. Li, T. J. Cui,Adv. Sci.2022, 9,
+2105960.
+[15] T.-J.Cui,S.Liu,L.-L.Li, Light Sci. Appl.2016,5,e16172.
+[16] H. Wu, G. D. Bai, S. Liu, L. Li, X. Wan, Q. Cheng, T. J. Cui,Natl. Sci.
+Rev.2020,7,561.
+[17] J.C.Ke,J.Y.Dai,M.Z.Chen,L.Wang,C.Zhang,W.Tang,J.Yang,W.
+Liu, X. Li, Y. Lu, Q. Cheng, S. Jin, T. J. Cui,Small Structures2020, 2,
+2000060.
+[18] Y.Zheng,K.Chen,Z.Xu,N.Zhang,J.Wang,J.Zhao,Y.Feng, Adv.Sci.
+2022,9,e2204558.
+[19] Q. Cheng, L. Zhang, J. Y. Dai, W. Tang, J. C. Ke, S. Liu, J. C. Liang, S.
+Jin,T.J.Cui, Proc. IEEE Inst. Electr. Electron Eng.2022,110,1266.
+[20] J.Y.Dai,J.Zhao,Q.Cheng,T.J.Cui, Light: Sci. Appl.2018,7,90.
+[21] J.Y.Dai,W.Tang,L.X.Yang,X.Li,M.Z.Chen,J.C.Ke,Q.Cheng,S.
+Jin,T.J.Cui, IEEE Trans. Antennas. Propag.2020,68,1618.
+[22] J.Y.Dai,W.Tang,M.Z.Chen,C.H.Chan,Q.Cheng,S.Jin,T.J.Cui,
+IEEE Trans. Microw. Theory Tech.2021,69,1493.
+[23] T.J.Cui,S.Liu,G.D.Bai,Q.Ma, Research.2019,2019,2584509.
+[24] Q. Ma, W. Gao, Q. Xiao, L. Ding, T. Gao, Y. Zhou, X. Gao, T. Yan, C.
+Liu,Z.Gu,X.Kong,Q.H.Abbasi,L.Li,C.-W.Qiu,Y.Li,T.J.Cui, eLight
+2022,2,11.
+[25] L.Li,T.JunCui,W.Ji,S.Liu,J.Ding,X.Wan,Y.BoLi,M.Jiang,C.-W.
+Qiu,S.Zhang, Nat. Commun.2017,8,197.
+[26] H.Li,Y.B.Li,G.Chen,S.Y.Dong,J.L.Shen,C.Y.Gong,S.Y.Wang,
+H.P.Wang,T.J.Cui, Adv. Mater. Technol.2021,7,2101067.
+[27] H.Zhao,S.Hu,H.Zhang,Z.Wang,H.Dong,P.delHougne,T.J.Cui,
+L.Li, Natl. Sci. Rev.2022,10,nwac266.
+[28] C. Liu, Q. Ma, Z. J. Luo, Q. R. Hong, Q. Xiao, H. C. Zhang, L.
+Miao, W. M. Yu, Q. Cheng, L. Li, T. J. Cui,Nat. Electron. 2022, 5,
+113.
+[29] Q. Ma, G. D. Bai, H. B. Jing, C. Yang, L. Li, T. J. Cui,Light: Sci. Appl.
+2019,8,98.
+[30] J. Han, L. Li, X. Ma, X. Gao, Y. Mu, G. Liao, Z. J. Luo, T. J. Cui,IEEE
+Trans. Ind. Electron2022,69,8524.
+[31] L.Li,Y.Shuang,Q.Ma,H.Li,H.Zhao,M.Wei,C.Liu,C.Hao,C.-W.
+Qiu,T.J.Cui, Light Sci Appl2019,8,97.
+[32] X.Gao,Q.Ma,Z.Gu,W .Y .Cui,C.Liu,J.Zhang,T .J.Cui, Nat.Electron.
+2023,6,319.
+[33] L.Li,H.Zhao,C.Liu,L.Li,T.J.Cui, eLight2022,2,7.
+[34] W. Li, Q. Ma, C. Liu, Y. Zhang, X. Wu, J. Wang, S. Gao, T. Qiu, T. Liu,
+Q .X i a o ,J .W e i ,T .T .G u ,Z .Z h o u ,F .L i ,Q .C h e n g ,L .L i ,W .T a n g ,T .J .
+Cui,Nat. Commun.2023,14,989.
+[35] X. G. Zhang, W. X. Tang, W. X. Jiang, G. D. Bai, J. Tang, L. Bai, C.-W.
+Qiu,T.J.Cui, Adv. Sci.2018,5,201801028.
+[36] Y.-L.Sun,X.-G.Zhang,Q.Yu,W.-X.Jiang,T.-J.Cui, Sci.Bull. 2020,65,
+883.
+[37] R.Zhu,J.Wang,C.Ding,Y.Han,Y.Jia,S.Sui,T.Qiu,Z.Chu,H.Chen,
+J.Wang,B.Feng,S.Qu, Nanophotonics2023,12,1337.
+[38] J.Li,L.Bai, Nat. Nanotechnol.2012,7,773.
+[39] J.Hu,H.Zhang,B.Di,L.Li,K.Bian,L.Song,Y.Li,Z.Han,H.V.Poor,
+IEEE J. Sel. Areas Commun.2020,38,2700.
+[40] J.C.Ke,J.Y.Dai,J.W.Zhang,Z.Chen,M.Z.Chen,Y.Lu,L.Zhang,L.
+Wang,Q.Y.Zhou,L.Li,J.S.Ding,Q.Cheng,T.J.Cui, Light:Sci.Appl.
+2022,11,273.
+[41] X.Ma,J.Han,G.Li,M.Chang,Y.Tian,S.Chen,H.Liu,L.Li,T.J.Cui,
+IEEE Trans. Antennas. Propag.2023,71,5475.
+[42] D. Xia, X. Wang, J. Han, H. Xue, G. Liu, Y. Shi, L. Li, T. J. Cui,IEEE
+Trans. Microw. Theory Tech.2023,71,3424.
+[43] X. Q. Chen, L. Zhang, S. Liu, T. J. Cui,Adv. Opt. Mater.2022, 10,
+2201900.
+Adv. Sci.2024,11,2306181 ©2023TheAuthors. AdvancedSciencepublishedbyWiley-VCHGmbH2306181(12of13)
+ 21983844, 2024, 7, Downloaded from https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202306181, Wiley Online Library on [15/03/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+www.advancedsciencenews.com www.advancedscience.com
+[44] M.Lin,M.Xu,X.Wan,H.Liu,Z.Wu,J.Liu,B.Deng,D.Guan,S.Zha,
+IEEE Internet Things J.2021,8,10187.
+[ 4 5 ] H .L .W a n g ,H .F .M a ,M .C h e n ,S .S u n ,T .J .C u i ,Adv. Funct. Mater.
+2021,31,2100275.
+[46] Z. A. Huang, J. W. Wang, Q. Xiao, B. Y. Li, W. H. Wang,
+X. Wan, Q. Cheng, T. J. Cui, Adv. Opt. Mater. 2022, 10,
+2201382.
+[47] X.Wang,J.Q.Han,G.X.Li,D.X.Xia,M.Y.Chang,X.J.Ma,H.Xue,
+P .X u ,R .J .L i ,K .Y .Z h a n g ,H .X .L i u ,L .L i ,T .J .C u i ,Nat. Commun.
+2023,14,6002.
+[48] X. Fu, J. Yang, J. Wang, Y. Jia, Z. Wang, Y. Han, H. Chen, J. Jiang, C.
+Ding,Y.Li,S.Qu, Mater. Des.2023,230.
+[49] H. P. Wang, Y. B. Li, H. Li, J. L. Shen, S. Y. Dong, S. Y. Wang, K.
+N. Qi, Q. Ma, S. Jin, S. J. Li, T. J. Cui,Nanophotonics 2022, 11,
+1401.
+[50] Z. Luo, X. Ren, L. Zhou, Y. Chen, Q. Cheng, H. F. Ma, T. J. Cui,Adv.
+Funct. Mater.2022,32,2109544.
+[51] Q.Ma,Q.R.Hong,X.X.Gao,H.B.Jing,C.Liu,G.D.Bai,Q.Cheng,
+T.J.Cui, Nanophotonics2020,9,3271.
+[52] F.Liu,Y.Cui,C.Masouros,J.Xu,T.X.Han,Y.C.Eldar,S.Buzzi, IEEE
+J. Sel. Areas Commun.2022,40,1728.
+[53] Y.Cui,F.Liu,X.Jing,J.Mu, IEEE Network2021,35,158.
+[54] A. Liu, Z. Huang, M. Li, Y. Wan, W. Li, T. X. Han, C. Liu, R. Du, D. K.
+P.Tan,J.Lu,Y.Shen,F.Colone,K.Chetty, IEEE Commun. Surv. Tutor.
+2022,24,994.
+[55] S.Sadowski,P.Spachos, IEEE Access2018,6,30149.
+[56] R. Abeysekara, M. W. P. Maduranga,Int. J. Comput. Appl.2021, 183,
+26.
+[57] H.W .Tian,L.Xu,X.Li,W .X.Jiang,T .J.Cui, Adv. Funct. Mater.2023,
+33,202302753.
+[58] S. Fuada, T. Adiono, P. Prasetiyo,Int. J. Interact. Mob. Technol. (iJIM)
+2020,14,16.
+[59] M. Musayyanah, C. D. Aﬀandi, K. Lebdaningrum,ELKOMIKA 2023,
+11,849.
+Adv. Sci.2024,11,2306181 ©2023TheAuthors. AdvancedSciencepublishedbyWiley-VCHGmbH2306181(13of13)
+ 21983844, 2024, 7, Downloaded from https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202306181, Wiley Online Library on [15/03/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
